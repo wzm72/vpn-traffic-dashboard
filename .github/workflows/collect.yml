@@ -1,0 +1,55 @@
+name: Collect GCP VPN Traffic Snapshot
+
+on:
+  schedule:
+    - cron: '15 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: collect-traffic-snapshot
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          token_format: 'access_token'
+          # Option 1 (Simplified): Service Account JSON stored in GCP_SA_KEY
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+          # Option 2 (Zero-key WIF, recommended if configured):
+          # workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          # service_account: ${{ secrets.GCP_SA_EMAIL }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Collect monthly outbound traffic
+        env:
+          GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+          GCP_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python scripts/collect.py
+
+      - name: Commit updated snapshot
+        run: |
+          if git diff --quiet data/ && [ -z "$(git ls-files --others --exclude-standard data/)" ]; then
+            echo "No changes in data/."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "chore(data): update traffic snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

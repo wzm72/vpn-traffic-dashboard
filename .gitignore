@@ -1,0 +1,24 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*service-account*.json
+*credentials*.json
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / Editor / AI
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.gemini/
+.claude/
+
+# Keep public traffic snapshots
+!data/
+!data/*.json

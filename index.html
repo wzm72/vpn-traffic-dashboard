@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d10" />
+  <title>Google VPS · 流量观测台</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <h1 class="page-title">Google VPS · 流量观测台</h1>
+      <p id="subtitle" class="page-subtitle">正在加载周期数据…</p>
+
+      <div class="controls" role="toolbar" aria-label="控制栏">
+        <label class="pill pill-select-wrap" for="monthSelect">
+          <select id="monthSelect" class="pill-select" aria-label="选择月份">
+            <option value="">--</option>
+          </select>
+        </label>
+
+        <button id="refreshBtn" class="pill pill-btn" type="button">
+          <svg class="icon-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" stroke-linecap="round" />
+            <polyline points="21 3 21 9 15 9" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>刷新数据</span>
+        </button>
+
+        <button id="themeBtn" class="pill pill-btn" type="button" aria-label="切换主题">
+          <svg class="icon-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" stroke-linecap="round" />
+          </svg>
+          <span id="themeLabel">浅色</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+
+    <!-- Card 1: 总出站流量 -->
+    <section class="card" aria-labelledby="totalHeading">
+      <div class="card-head">
+        <h2 id="totalHeading" class="card-kicker">本月两地总出站流量</h2>
+        <span id="overallStatusBadge" class="status-pill status-ok">
+          <span class="dot"></span>
+          <span id="overallStatusText">余量充足</span>
+        </span>
+      </div>
+
+      <div class="hero-metric">
+        <span id="totalGib" class="hero-value mono">0.00</span>
+        <span class="hero-unit">GiB</span>
+        <span id="totalQuotaText" class="hero-quota">/ 100 GiB 总配额</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div id="totalBarTrack" class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        <div class="progress-ticks mono">
+          <span>0%</span>
+          <span>25%</span>
+          <span>50%</span>
+          <span>75%</span>
+          <span>100%</span>
+        </div>
+      </div>
+
+      <div id="nodeLegends" class="legend-list"></div>
+
+      <p id="totalRemaining" class="card-footnote"></p>
+    </section>
+
+    <!-- Card 2: 分节点 50 GiB 停服红线监控 -->
+    <section class="card" aria-labelledby="nodesHeading">
+      <div class="card-head">
+        <h2 id="nodesHeading" class="card-section-title">分节点 50 GiB 停服红线</h2>
+      </div>
+      <div id="nodeCards" class="subcards-grid"></div>
+    </section>
+
+    <!-- Card 3: 关键速率与周期指标 -->
+    <section class="card" aria-labelledby="metricsHeading">
+      <div class="card-head">
+        <h2 id="metricsHeading" class="card-section-title">关键速率与周期指标</h2>
+      </div>
+
+      <div class="subcards-grid">
+        <div class="subcard">
+          <div class="subcard-label">本月周期进度</div>
+          <div class="subcard-value mono">
+            <span id="daysElapsed">0</span>
+            <span class="subcard-muted">/ <span id="daysTotal">30</span> 天</span>
+          </div>
+          <div class="mini-track">
+            <div id="cycleBar" class="mini-fill mini-fill-accent"></div>
+          </div>
+        </div>
+
+        <div class="subcard">
+          <div class="subcard-label">日均出站速率</div>
+          <div class="subcard-value mono">
+            <span id="dailyAvg">0.00</span>
+            <span class="subcard-unit">GiB/天</span>
+          </div>
+          <div class="subcard-hint">按本月已过天数均摊</div>
+        </div>
+
+        <div class="subcard">
+          <div class="subcard-label">月末预计消耗</div>
+          <div class="subcard-value mono">
+            <span id="projectedTotal">0.0</span>
+            <span class="subcard-unit">GiB</span>
+          </div>
+          <div id="projectedHint" class="subcard-hint">按当前日均速率推算</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span id="lastSnapshot">最后快照：--</span>
+    </footer>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
