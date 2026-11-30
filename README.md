@@ -23,8 +23,9 @@
 ## 上线 GitHub Pages 与自动化采集
 
 1. 创建公开 GitHub 仓库并推送本项目，在仓库 **Settings -> Pages** 中启用 `main` 分支根目录部署。
-2. 在 GCP 创建只读 Service Account，仅授予 `roles/monitoring.viewer` 权限。
-3. 在 GitHub 仓库 **Settings -> Secrets and variables -> Actions** 中配置：
+2. 在 GCP 启用 `IAM Service Account Credentials API`（`iamcredentials.googleapis.com`），创建只读 Service Account（仅授予 `roles/monitoring.viewer` 权限），并配置 Workload Identity Federation（OIDC）绑定当前 GitHub 仓库。
+3. 在 GitHub 仓库 **Settings -> Secrets and variables -> Actions** 中配置以下 3 个 Secret：
    - `GCP_PROJECT_ID`：GCP 项目 ID
-   - `GCP_SA_KEY`：只读 Service Account JSON 密钥（或改用 Workload Identity Federation）
-4. 在 Actions 页面手动执行一次 `Collect GCP VPN Traffic Snapshot` 验证定时任务正常。
+   - `GCP_WIF_PROVIDER`：Workload Identity Provider 完整资源名
+   - `GCP_SA_EMAIL`：只读 Service Account 邮箱
+4. 在 Actions 页面手动执行一次 `Collect GCP VPN Traffic Snapshot` 验证零私钥采集自动提交正常。

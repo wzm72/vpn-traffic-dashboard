@@ -25,11 +25,8 @@ jobs:
         uses: google-github-actions/auth@v2
         with:
           token_format: 'access_token'
-          # Option 1 (Simplified): Service Account JSON stored in GCP_SA_KEY
-          credentials_json: ${{ secrets.GCP_SA_KEY }}
-          # Option 2 (Zero-key WIF, recommended if configured):
-          # workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
-          # service_account: ${{ secrets.GCP_SA_EMAIL }}
+          workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
+          service_account: ${{ secrets.GCP_SA_EMAIL }}
 
       - name: Setup Python
         uses: actions/setup-python@v5
