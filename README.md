@@ -29,3 +29,5 @@
    - `GCP_WIF_PROVIDER`：Workload Identity Provider 完整资源名
    - `GCP_SA_EMAIL`：只读 Service Account 邮箱
 4. 在 Actions 页面手动执行一次 `Collect GCP VPN Traffic Snapshot` 验证零私钥采集自动提交正常。
+
+访问查看检测地址 https://wzm72.github.io/vpn-traffic-dashboard/
