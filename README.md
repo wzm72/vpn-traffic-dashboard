@@ -5,7 +5,7 @@
 ## 架构说明
 
 - **采集脚本**（`scripts/collect.py`）：仅依赖 Python 3 标准库，调用 GCP Cloud Monitoring API 统计新加坡（`asia-southeast1`）与美国（`us-west2`）节点的本月官方出站字节数（`compute.googleapis.com/instance/network/sent_bytes_count`），脱敏后生成 `data/YYYY-MM.json` 与 `data/index.json`。
-- **定时调度**（`.github/workflows/collect.yml`）：每 2 小时自动采集一次（支持手动触发），仅在数据变化时自动提交。
+- **定时调度**（`.github/workflows/collect.yml`）：按东八区时间分时段自动采集（08:00–19:00 每 2 小时一次，19:00–次日 08:00 每 5 小时一次，支持手动触发），仅在数据变化时自动提交。
 - **静态前端**（`index.html`、`assets/style.css`、`assets/app.js`）：移动端优先的响应式看板，支持总配额进度条、分节点 `50 GiB` 停服红线状态监控、日均速率与月末预测、月份切换以及深/浅色主题切换。
 
 ## 本地预览

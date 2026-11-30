@@ -2,7 +2,10 @@ name: Collect GCP VPN Traffic Snapshot
 
 on:
   schedule:
-    - cron: '15 */2 * * *'
+    # UTC+8 08:15, 10:15, 12:15, 14:15, 16:15, 18:15 (every 2h)
+    - cron: '15 0,2,4,6,8,10 * * *'
+    # UTC+8 19:15, 00:15, 05:15 (every 5h)
+    - cron: '15 11,16,21 * * *'
   workflow_dispatch:
 
 permissions:
