@@ -1,0 +1,39 @@
+{
+  "month": "2026-12",
+  "updated_at": "2026-12-01T02:49:50Z",
+  "snapshot_count": 1,
+  "source": "官方出站计量",
+  "days_in_month": 31,
+  "days_elapsed": 1,
+  "total_bytes": 19720049,
+  "total_gib": 0.0184,
+  "total_limit_gib": 100,
+  "nodes": [
+    {
+      "id": "sg",
+      "label": "新加坡",
+      "region": "asia-southeast1",
+      "color": "#38bdf8",
+      "limit_gib": 50,
+      "bytes": 6155120,
+      "gib": 0.0057
+    },
+    {
+      "id": "us",
+      "label": "美国",
+      "region": "us-west2",
+      "color": "#34d399",
+      "limit_gib": 50,
+      "bytes": 13564929,
+      "gib": 0.0126
+    }
+  ],
+  "daily": [
+    {
+      "date": "2026-12-01",
+      "sg_bytes": 6155120,
+      "us_bytes": 13564929,
+      "total_bytes": 19720049
+    }
+  ]
+}
