@@ -1,12 +1,12 @@
 {
   "month": "2026-12",
-  "updated_at": "2026-12-02T03:01:07Z",
-  "snapshot_count": 3,
+  "updated_at": "2026-12-02T11:37:29Z",
+  "snapshot_count": 4,
   "source": "官方出站计量",
   "days_in_month": 31,
   "days_elapsed": 2,
-  "total_bytes": 739310162,
-  "total_gib": 0.6885,
+  "total_bytes": 805194967,
+  "total_gib": 0.7499,
   "total_limit_gib": 100,
   "nodes": [
     {
@@ -15,8 +15,8 @@
       "region": "asia-southeast1",
       "color": "#38bdf8",
       "limit_gib": 50,
-      "bytes": 87848155,
-      "gib": 0.0818
+      "bytes": 96001105,
+      "gib": 0.0894
     },
     {
       "id": "us",
@@ -24,22 +24,22 @@
       "region": "us-west2",
       "color": "#34d399",
       "limit_gib": 50,
-      "bytes": 651462007,
-      "gib": 0.6067
+      "bytes": 709193862,
+      "gib": 0.6605
     }
   ],
   "daily": [
     {
       "date": "2026-12-01",
-      "sg_bytes": 83859033,
-      "us_bytes": 29376811,
-      "total_bytes": 113235844
+      "sg_bytes": 83772955,
+      "us_bytes": 26899507,
+      "total_bytes": 110672462
     },
     {
       "date": "2026-12-02",
-      "sg_bytes": 3989122,
-      "us_bytes": 622085196,
-      "total_bytes": 626074318
+      "sg_bytes": 12228150,
+      "us_bytes": 682294355,
+      "total_bytes": 694522505
     }
   ]
 }
