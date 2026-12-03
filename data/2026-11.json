@@ -1,45 +1,84 @@
 {
   "month": "2026-11",
-  "updated_at": "2026-11-30T10:43:03Z",
-  "snapshot_count": 4,
+  "updated_at": "2026-12-03T06:29:07Z",
+  "snapshot_count": 5,
   "source": "官方出站计量",
   "days_in_month": 30,
   "days_elapsed": 30,
-  "total_bytes": 209248070,
-  "total_gib": 0.1949,
+  "total_bytes": 251335899,
+  "total_gib": 0.2341,
   "total_limit_gib": 100,
+  "cost": {
+    "currency": "USD",
+    "egress_rate_usd_per_gib": 0.23,
+    "model": "GCP 官方按需单价 + Monitoring 运行时长估算（不含赠金）",
+    "total_usd": 2.41,
+    "projected_usd": 2.41,
+    "breakdown": {
+      "compute_usd": 1.99,
+      "ipv4_usd": 0.32,
+      "disk_usd": 0.04,
+      "egress_usd": 0.05
+    }
+  },
   "nodes": [
     {
       "id": "sg",
       "label": "新加坡",
       "region": "asia-southeast1",
+      "machine_type": "e2-small",
       "color": "#38bdf8",
       "limit_gib": 50,
-      "bytes": 52483288,
-      "gib": 0.0489
+      "bytes": 88520510,
+      "gib": 0.0824,
+      "uptime_hours": 32.8,
+      "cost": {
+        "total_usd": 0.88,
+        "projected_usd": 0.88,
+        "compute_usd": 0.68,
+        "ipv4_usd": 0.16,
+        "disk_usd": 0.02,
+        "egress_usd": 0.02
+      }
     },
     {
       "id": "us",
       "label": "美国",
       "region": "us-west2",
+      "machine_type": "e2-medium",
       "color": "#34d399",
       "limit_gib": 50,
-      "bytes": 156764782,
-      "gib": 0.146
+      "bytes": 162815389,
+      "gib": 0.1516,
+      "uptime_hours": 32.63,
+      "cost": {
+        "total_usd": 1.53,
+        "projected_usd": 1.53,
+        "compute_usd": 1.31,
+        "ipv4_usd": 0.16,
+        "disk_usd": 0.02,
+        "egress_usd": 0.03
+      }
     }
   ],
   "daily": [
     {
       "date": "2026-11-29",
-      "sg_bytes": 14493186,
-      "us_bytes": 19056860,
-      "total_bytes": 33550046
+      "sg_bytes": 11500332,
+      "us_bytes": 18868965,
+      "total_bytes": 30369297
     },
     {
       "date": "2026-11-30",
-      "sg_bytes": 37990102,
-      "us_bytes": 137707922,
-      "total_bytes": 175698024
+      "sg_bytes": 75957257,
+      "us_bytes": 140932891,
+      "total_bytes": 216890148
+    },
+    {
+      "date": "2026-12-01",
+      "sg_bytes": 1062921,
+      "us_bytes": 3013533,
+      "total_bytes": 4076454
     }
   ]
 }

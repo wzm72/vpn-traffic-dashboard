@@ -16,6 +16,12 @@
     nodeLegends: document.getElementById("nodeLegends"),
     totalRemaining: document.getElementById("totalRemaining"),
     nodeCards: document.getElementById("nodeCards"),
+    costCard: document.getElementById("costCard"),
+    totalCostUsd: document.getElementById("totalCostUsd"),
+    projectedCostText: document.getElementById("projectedCostText"),
+    costBreakdown: document.getElementById("costBreakdown"),
+    costNodeCards: document.getElementById("costNodeCards"),
+    costFootnote: document.getElementById("costFootnote"),
     daysElapsed: document.getElementById("daysElapsed"),
     daysTotal: document.getElementById("daysTotal"),
     cycleBar: document.getElementById("cycleBar"),
@@ -68,6 +74,84 @@
     return { cls: "status-ok", overall: "余量充足", node: "正常" };
   }
 
+  function formatUsd(val) {
+    return `$${Number(val || 0).toFixed(2)}`;
+  }
+
+  function renderCostSection(data, nodes, daysElapsed, daysInMonth) {
+    const cost = data.cost;
+    if (!cost || typeof cost !== "object") {
+      el.costCard.classList.add("hidden");
+      return;
+    }
+
+    el.costCard.classList.remove("hidden");
+    const totalUsd = Number(cost.total_usd || 0);
+    const projectedUsd = Number(cost.projected_usd || totalUsd);
+    const breakdown = cost.breakdown || {};
+    const isFinished = daysElapsed >= daysInMonth;
+
+    el.totalCostUsd.textContent = formatUsd(totalUsd);
+    el.projectedCostText.textContent = isFinished
+      ? "本周期已结束估算"
+      : `月末预计 ~${formatUsd(projectedUsd)}`;
+
+    const chipItems = [
+      { label: "计算", value: breakdown.compute_usd },
+      { label: "IPv4", value: breakdown.ipv4_usd },
+      { label: "磁盘", value: breakdown.disk_usd },
+      { label: "流量", value: breakdown.egress_usd },
+    ];
+    el.costBreakdown.innerHTML = chipItems
+      .map(
+        (item) =>
+          `<span class="cost-chip">${item.label} <strong class="mono">${formatUsd(item.value)}</strong></span>`
+      )
+      .join("");
+
+    el.costNodeCards.innerHTML = "";
+    const denom = totalUsd > 0 ? totalUsd : 1;
+    nodes.forEach((node) => {
+      const nc = node.cost || {};
+      const nodeTotal = Number(nc.total_usd || 0);
+      const nodeProj = Number(nc.projected_usd || nodeTotal);
+      const sharePct = totalUsd > 0 ? Math.min(100, (nodeTotal / denom) * 100) : 0;
+      const uptimeHours = Number(node.uptime_hours || 0);
+      const retired = Boolean(node.retired);
+
+      const card = document.createElement("div");
+      card.className = "subcard";
+      card.innerHTML = `
+        <div class="subcard-top">
+          <div class="node-title-wrap">
+            <span class="legend-dot" style="background:${node.color || "#38bdf8"}"></span>
+            <span class="node-name">${node.label}</span>
+            ${node.machine_type ? `<span class="node-spec-tag mono">${node.machine_type}</span>` : ""}
+            ${retired ? `<span class="node-retired-tag">已返还</span>` : ""}
+          </div>
+          <div class="cost-amount-wrap">
+            <div class="cost-amount mono">${formatUsd(nodeTotal)}</div>
+            <div class="cost-proj-inline mono">${retired ? "已停计" : (isFinished ? `占比 ${sharePct.toFixed(0)}%` : `月末 ~${formatUsd(nodeProj)}`)}</div>
+          </div>
+        </div>
+        <div class="mini-track">
+          <div class="mini-fill" style="width:${sharePct.toFixed(1)}%;background:${node.color || "#38bdf8"}"></div>
+        </div>
+        <div class="cost-detail-line mono">
+          <span>运行 ${uptimeHours.toFixed(1)}h</span>
+          <span>计算 ${formatUsd(nc.compute_usd)}</span>
+          <span>IPv4 ${formatUsd(nc.ipv4_usd)}</span>
+          <span>磁盘 ${formatUsd(nc.disk_usd)}</span>
+          <span>流量 ${formatUsd(nc.egress_usd)}</span>
+        </div>
+      `;
+      el.costNodeCards.appendChild(card);
+    });
+
+    const egressRate = Number(cost.egress_rate_usd_per_gib || 0.23).toFixed(2);
+    el.costFootnote.textContent = `按 GCP 官方按需单价 + 运行时长估算（出站流量按 $${egressRate}/GiB 中国大陆回程计），不含 Free Trial / Credit 赠金抵扣。`;
+  }
+
   function formatLocalTime(isoStr) {
     if (!isoStr) return "--";
     const dt = new Date(isoStr);
@@ -98,15 +182,17 @@
   function renderSnapshot(data) {
     const nodes = Array.isArray(data.nodes) ? data.nodes : [];
     const totalGib = Number(data.total_gib || 0);
-    const totalLimit = Number(data.total_limit_gib || 100);
+    const computedLimit = nodes.reduce((sum, n) => sum + Number(n.limit_gib || 50), 0);
+    const totalLimit = Number(data.total_limit_gib || computedLimit || 150);
     const daysInMonth = Math.max(1, Number(data.days_in_month || 30));
     const daysElapsed = Math.max(0, Number(data.days_elapsed || 0));
 
     el.subtitle.textContent = `${data.month} 月周期 · 已采集 ${data.snapshot_count || 0} 次快照 · ${data.source || "官方出站计量"}`;
 
-    // Determine overall health from the highest individual node percentage.
+    // Determine overall health from the highest individual active node percentage.
     let maxNodePct = 0;
     nodes.forEach((node) => {
+      if (node.retired) return;
       const lim = Math.max(1, Number(node.limit_gib || 50));
       const pct = (Number(node.gib || 0) / lim) * 100;
       if (pct > maxNodePct) maxNodePct = pct;
@@ -163,7 +249,8 @@
       const pct = (gib / lim) * 100;
       const clamped = Math.min(100, Math.max(0, pct));
       const rem = Math.max(0, lim - gib);
-      const meta = getStatusMeta(pct);
+      const retired = Boolean(node.retired);
+      const meta = retired ? { cls: "status-retired", node: "已返还" } : getStatusMeta(pct);
 
       const card = document.createElement("div");
       card.className = "subcard";
@@ -183,12 +270,14 @@
           ${gib.toFixed(2)} <span class="subcard-muted">/ ${lim} GiB</span>
         </div>
         <div class="mini-track">
-          <div class="mini-fill" style="width:${clamped.toFixed(2)}%;background:${pct >= 90 ? "var(--accent-red)" : (node.color || "#38bdf8")}"></div>
+          <div class="mini-fill" style="width:${clamped.toFixed(2)}%;background:${!retired && pct >= 90 ? "var(--accent-red)" : (node.color || "#38bdf8")}"></div>
         </div>
-        <div class="subcard-hint">剩余 ${rem.toFixed(2)} GiB（已用 ${pct.toFixed(1)}%）</div>
+        <div class="subcard-hint">${retired ? `已关闭返还（本周期累计 ${gib.toFixed(2)} GiB）` : `剩余 ${rem.toFixed(2)} GiB（已用 ${pct.toFixed(1)}%）`}</div>
       `;
       el.nodeCards.appendChild(card);
     });
+
+    renderCostSection(data, nodes, daysElapsed, daysInMonth);
 
     // Cycle & rate metrics.
     el.daysElapsed.textContent = String(daysElapsed);

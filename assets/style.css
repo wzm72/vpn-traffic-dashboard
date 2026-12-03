@@ -233,6 +233,19 @@ body {
   background: var(--accent-red-bg);
 }
 
+.status-retired {
+  color: var(--text-muted);
+  background: var(--track);
+}
+
+.node-retired-tag {
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--track);
+  color: var(--text-muted);
+}
+
 .hero-metric {
   margin-top: 14px;
   display: flex;
@@ -403,4 +416,80 @@ body {
   padding: 4px 0 8px;
   font-size: 0.8rem;
   color: var(--text-dim);
+}
+
+.cost-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cost-hero {
+  margin-top: 12px;
+}
+
+.cost-chips {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cost-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-2);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.cost-chip strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.node-spec-tag {
+  font-size: 0.74rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+
+.cost-amount-wrap {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.cost-amount {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.cost-proj-inline {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.cost-detail-line {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }

@@ -43,7 +43,7 @@
     <!-- Card 1: 总出站流量 -->
     <section class="card" aria-labelledby="totalHeading">
       <div class="card-head">
-        <h2 id="totalHeading" class="card-kicker">本月两地总出站流量</h2>
+        <h2 id="totalHeading" class="card-kicker">本月总出站流量</h2>
         <span id="overallStatusBadge" class="status-pill status-ok">
           <span class="dot"></span>
           <span id="overallStatusText">余量充足</span>
@@ -53,7 +53,7 @@
       <div class="hero-metric">
         <span id="totalGib" class="hero-value mono">0.00</span>
         <span class="hero-unit">GiB</span>
-        <span id="totalQuotaText" class="hero-quota">/ 100 GiB 总配额</span>
+        <span id="totalQuotaText" class="hero-quota">/ 150 GiB 总配额</span>
       </div>
 
       <div class="progress-wrap">
@@ -80,7 +80,24 @@
       <div id="nodeCards" class="subcards-grid"></div>
     </section>
 
-    <!-- Card 3: 关键速率与周期指标 -->
+    <!-- Card 3: 本月机器费用估算 -->
+    <section id="costCard" class="card hidden" aria-labelledby="costHeading">
+      <div class="card-head">
+        <h2 id="costHeading" class="card-section-title">本月费用估算</h2>
+        <span class="cost-badge">官方单价估算</span>
+      </div>
+
+      <div class="hero-metric cost-hero">
+        <span id="totalCostUsd" class="hero-value mono">$0.00</span>
+        <span id="projectedCostText" class="hero-quota">月末预计 ~$0.00</span>
+      </div>
+
+      <div id="costBreakdown" class="cost-chips"></div>
+      <div id="costNodeCards" class="subcards-grid"></div>
+      <p id="costFootnote" class="card-footnote"></p>
+    </section>
+
+    <!-- Card 4: 关键速率与周期指标 -->
     <section class="card" aria-labelledby="metricsHeading">
       <div class="card-head">
         <h2 id="metricsHeading" class="card-section-title">关键速率与周期指标</h2>
