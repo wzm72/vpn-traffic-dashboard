@@ -1,24 +1,24 @@
 {
   "month": "2026-12",
-  "updated_at": "2026-12-11T10:59:43Z",
-  "snapshot_count": 26,
+  "updated_at": "2026-12-18T07:09:08Z",
+  "snapshot_count": 27,
   "source": "官方出站计量",
   "days_in_month": 31,
-  "days_elapsed": 11,
-  "total_bytes": 17417531554,
-  "total_gib": 16.2213,
+  "days_elapsed": 18,
+  "total_bytes": 18581226711,
+  "total_gib": 17.3051,
   "total_limit_gib": 150,
   "cost": {
     "currency": "USD",
     "egress_rate_usd_per_gib": 0.23,
     "model": "GCP 官方按需单价 + Monitoring 运行时长估算（不含赠金）",
-    "total_usd": 22.75,
-    "projected_usd": 64.99,
+    "total_usd": 24.6,
+    "projected_usd": 43.04,
     "breakdown": {
-      "compute_usd": 15.96,
-      "ipv4_usd": 2.74,
-      "disk_usd": 0.32,
-      "egress_usd": 3.74
+      "compute_usd": 17.16,
+      "ipv4_usd": 2.95,
+      "disk_usd": 0.52,
+      "egress_usd": 3.98
     }
   },
   "nodes": [
@@ -30,9 +30,9 @@
       "retired": true,
       "color": "#38bdf8",
       "limit_gib": 50,
-      "bytes": 122896342,
-      "gib": 0.1145,
-      "uptime_hours": 54.87,
+      "bytes": 123448850,
+      "gib": 0.115,
+      "uptime_hours": 55.7,
       "cost": {
         "total_usd": 1.47,
         "projected_usd": 1.47,
@@ -50,16 +50,16 @@
       "retired": false,
       "color": "#34d399",
       "limit_gib": 50,
-      "bytes": 11479088758,
-      "gib": 10.6907,
-      "uptime_hours": 250.93,
+      "bytes": 12578157990,
+      "gib": 11.7143,
+      "uptime_hours": 271.41,
       "cost": {
-        "total_usd": 13.96,
-        "projected_usd": 41.39,
-        "compute_usd": 10.09,
-        "ipv4_usd": 1.25,
-        "disk_usd": 0.16,
-        "egress_usd": 2.46
+        "total_usd": 15.23,
+        "projected_usd": 27.29,
+        "compute_usd": 10.91,
+        "ipv4_usd": 1.36,
+        "disk_usd": 0.27,
+        "egress_usd": 2.69
       }
     },
     {
@@ -70,96 +70,110 @@
       "retired": false,
       "color": "#a78bfa",
       "limit_gib": 50,
-      "bytes": 5815546454,
-      "gib": 5.4161,
-      "uptime_hours": 243.7,
+      "bytes": 5879619871,
+      "gib": 5.4758,
+      "uptime_hours": 263.35,
       "cost": {
-        "total_usd": 7.32,
-        "projected_usd": 22.13,
-        "compute_usd": 4.73,
-        "ipv4_usd": 1.22,
-        "disk_usd": 0.13,
-        "egress_usd": 1.25
+        "total_usd": 7.9,
+        "projected_usd": 14.28,
+        "compute_usd": 5.11,
+        "ipv4_usd": 1.32,
+        "disk_usd": 0.22,
+        "egress_usd": 1.26
       }
     }
   ],
   "daily": [
     {
       "date": "2026-12-01",
-      "sg_bytes": 83776705,
-      "us_bytes": 26881020,
-      "tw_bytes": 683044885,
-      "total_bytes": 793702610
+      "sg_bytes": 83521657,
+      "us_bytes": 26676713,
+      "tw_bytes": 682901383,
+      "total_bytes": 793099753
     },
     {
       "date": "2026-12-02",
-      "sg_bytes": 27394770,
-      "us_bytes": 685141850,
-      "tw_bytes": 32463775,
-      "total_bytes": 745000395
+      "sg_bytes": 27257083,
+      "us_bytes": 685238305,
+      "tw_bytes": 32410500,
+      "total_bytes": 744905888
     },
     {
       "date": "2026-12-03",
-      "sg_bytes": 11724867,
-      "us_bytes": 1588586060,
-      "tw_bytes": 150904489,
-      "total_bytes": 1751215416
+      "sg_bytes": 12670110,
+      "us_bytes": 1588762886,
+      "tw_bytes": 150914557,
+      "total_bytes": 1752347553
     },
     {
       "date": "2026-12-04",
       "sg_bytes": 0,
-      "us_bytes": 2034465849,
-      "tw_bytes": 658371860,
-      "total_bytes": 2692837709
+      "us_bytes": 2034394820,
+      "tw_bytes": 658430631,
+      "total_bytes": 2692825451
     },
     {
       "date": "2026-12-05",
       "sg_bytes": 0,
-      "us_bytes": 9374797,
-      "tw_bytes": 11486819,
-      "total_bytes": 20861616
+      "us_bytes": 9545607,
+      "tw_bytes": 11359130,
+      "total_bytes": 20904737
     },
     {
       "date": "2026-12-06",
       "sg_bytes": 0,
-      "us_bytes": 312314918,
-      "tw_bytes": 9467383,
-      "total_bytes": 321782301
+      "us_bytes": 312217756,
+      "tw_bytes": 9404086,
+      "total_bytes": 321621842
     },
     {
       "date": "2026-12-07",
       "sg_bytes": 0,
-      "us_bytes": 985988409,
-      "tw_bytes": 106042507,
-      "total_bytes": 1092030916
+      "us_bytes": 985945882,
+      "tw_bytes": 106152710,
+      "total_bytes": 1092098592
     },
     {
       "date": "2026-12-08",
       "sg_bytes": 0,
-      "us_bytes": 1225534278,
-      "tw_bytes": 334834047,
-      "total_bytes": 1560368325
+      "us_bytes": 1225680759,
+      "tw_bytes": 334665448,
+      "total_bytes": 1560346207
     },
     {
       "date": "2026-12-09",
       "sg_bytes": 0,
-      "us_bytes": 2732261645,
-      "tw_bytes": 1534701737,
-      "total_bytes": 4266963382
+      "us_bytes": 2732208660,
+      "tw_bytes": 1534881811,
+      "total_bytes": 4267090471
     },
     {
       "date": "2026-12-10",
       "sg_bytes": 0,
-      "us_bytes": 1116162523,
-      "tw_bytes": 1531992077,
-      "total_bytes": 2648154600
+      "us_bytes": 1116138796,
+      "tw_bytes": 1531979017,
+      "total_bytes": 2648117813
     },
     {
       "date": "2026-12-11",
       "sg_bytes": 0,
-      "us_bytes": 762377409,
-      "tw_bytes": 762236875,
-      "total_bytes": 1524614284
+      "us_bytes": 766694472,
+      "tw_bytes": 767004265,
+      "total_bytes": 1533698737
+    },
+    {
+      "date": "2026-12-12",
+      "sg_bytes": 0,
+      "us_bytes": 239618,
+      "tw_bytes": 408738,
+      "total_bytes": 648356
+    },
+    {
+      "date": "2026-12-18",
+      "sg_bytes": 0,
+      "us_bytes": 1094413716,
+      "tw_bytes": 59107595,
+      "total_bytes": 1153521311
     }
   ]
 }
