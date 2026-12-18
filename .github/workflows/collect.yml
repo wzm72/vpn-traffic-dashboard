@@ -2,10 +2,10 @@ name: Collect GCP VPN Traffic Snapshot
 
 on:
   # 定时构建已关闭，仅在需要时手动触发（GitHub 网页 Actions 页或 gh workflow run）
-  workflow_dispatch:
+  #workflow_dispatch:
  #   schedule:
  #     - cron: '40 0 * * *'   # UTC+8 08:40
-  #    - cron: '20 9 * * *'   # UTC+8 17:20
+   - cron: '20 9 * * *'   # UTC+8 17:20
 permissions:
   contents: write
   id-token: write
